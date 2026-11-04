@@ -14,7 +14,7 @@ Marketing Ideas:
 Linked on IG bio, fb bio, LinkedIn bio
 
 Purpose:
-The wiki of my life
+Public facing bio
 
 Changelog:
 V0.0 - ##/##/####
@@ -111,9 +111,15 @@ V0.0 - ##/##/####
 - Fixed IMDB link
 - Fixed contact email
 
-Future
+Future / Things to consider
 - Put website mentions below respective sections
 - Website bio - “technology enthusiast. engineering the future for coming generations”
+- remove clinical before medicine
+- add TTI link
+- Link to google citations
+- Use my favorite writings as sections in website blog
+- Good books (goodreads widget) / movies (imdb widget) / articles (?) / podcasts
+- Disable right click or copy/paste
 
 UI:
 N/A
@@ -124,13 +130,6 @@ N/A
 Appendix:
 
 <script src="https://kit.fontawesome.com/3cc8c7d41e.js" crossorigin="anonymous"></script>
-
-Things to consider:
--- Use my favorite writings as sections in website blog
--Do I want to write, long extensive things? No. I would rather write small blurbs about daily occurrence.
--Places I’ve Been - map scratch off
--Good books (goodreads widget) / movies (imdb widget) / articles (?) / podcasts
--Travel stories
 
 Contact:
 Avi Patel
