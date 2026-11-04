@@ -7,19 +7,16 @@ Entries are grouped by date, newest first, and categorized as **Added**, **Chang
 
 ### Added
 - Google Scholar link next to the Research & Publications heading
-- Six publications from 2022–2026: JAMA Network Open note summarization letter, paroxysmal AV block case report (JEM Reports), medRxiv infection detection preprint, two 2026 Annals of Emergency Medicine abstracts, and the 2022 Frontiers in Digital Health medication storage paper
-- Current roles synced from CV: Resident Informaticist (UC San Diego Health / Jacobs Center for Health Innovation), Clinical AI Domain Reviewer (Mercor Intelligence), Chair of the EMRA Technology, Telehealth & Informatics Committee, Resident Representative for the ACEP Emergency Telehealth Section
-- Past role: ER Tech & CNA at Windham Hospital
-- HackUConn awards (2016, 2017, 2018) and the KeepSmilin4Abbie Foundation grant shown inline under Projects
-- Stadium SOS project (People's Choice, HackUConn 2018)
-- Interests: hiking milestones, national parks count, and NASA launch watching
+- Four publications from 2022–2026: JAMA Network Open note summarization letter, medRxiv infection detection preprint, 2026 Annals of Emergency Medicine critical care documentation abstract, and the 2022 Frontiers in Digital Health medication storage paper
+- Current roles synced from CV: Resident Informaticist (Jacobs Center for Health Innovation), Clinical AI Domain Reviewer (Mercor Intelligence), Chair of the EMRA Technology, Telehealth & Informatics Committee
+- Interests: space exploration line
 - Right-click context menu disabled site-wide
 - `CHANGELOG.md` split out of the README
 
 ### Changed
 - Copyright year range extended to 2020–2027
 - Bio now reads "technology enthusiast" and "engineering the future"; removed "clinical" before medicine
-- Subtext line changed from "physician | creator | adventurer" to "physician | informaticist | adventurer"
+- Subtext line changed from "physician | creator | adventurer" to "physician | builder | adventurer"
 - UI/UX Tester at Betabound moved from Current to Past
 - CAL-MAT moved from Current (Physician Responder) to Past (EMT), matching the CV
 - IntoMe project renamed to Subtext

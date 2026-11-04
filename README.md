@@ -37,7 +37,6 @@ Linked from my Instagram, Facebook, and LinkedIn bios.
 - Good books (Goodreads widget), movies (IMDb widget), articles, podcasts
 - Update the site with fellowship once decided
 - Update the contact email before leaving UCSD
-- Decide on the subtext line wording (currently "physician | informaticist | adventurer")
 
 ## Notes
 
