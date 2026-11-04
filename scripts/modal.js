@@ -51,6 +51,10 @@ $(document).ready(function () {
 
 
 
+    let slideWidth, dragStart = 0, dragEnd = 0
+    const threshold = 100
+    const carousel = $('#carousel')
+
     setDimensions()
 
     $('#next').click(function () {
@@ -60,15 +64,14 @@ $(document).ready(function () {
         shiftSlide(1)
     })
 
-    let carousel;
-    carousel.on('mousedown', function () {
+    carousel.on('mousedown', function (e) {
         if (carousel.hasClass('transition')) return
-        dragStart = event.pageX
-        $(this).on('mousemove', function () {
+        dragStart = e.pageX
+        $(this).on('mousemove', function (e) {
+            dragEnd = e.pageX
             $(this).css('transform', 'translateX(' + dragPos() + 'px)')
         })
         $(document).on('mouseup', function () {
-            let threshold;
             if (dragPos() > threshold) {
                 return shiftSlide(1)
             }
@@ -80,7 +83,7 @@ $(document).ready(function () {
     })
 
     function setDimensions() {
-        let slideWidth;
+        slideWidth = $('.carousel-wrap').width()
         if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
             slideWidth = $(window).innerWidth()
         }
@@ -119,9 +122,11 @@ $(document).ready(function () {
             .parent()
             .attr('href', modalText[id].link)
 
-        $.each($('#modal li'), function (index) {
-            $(this).text(modalText[id].bullets[index])
-        })
+        if (modalText[id].bullets) {
+            $.each($('#modal li'), function (index) {
+                $(this).text(modalText[id].bullets[index])
+            })
+        }
         $.each($('#modal .slide'), function (index) {
             $(this).css({
                 background: 'url(\'img/slides/' + id + '-' + index + '.jpg\') center center/cover',

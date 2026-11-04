@@ -144,7 +144,7 @@ $(function () {
                 'animation-delay': animationDelay
             })
 
-            var trigger = (elemTrigger) ? trigger : elem
+            var trigger = (elemTrigger) ? elemTrigger : elem
 
             trigger.waypoint(function () {
                 elem.addClass('animated').addClass(animationClass)
