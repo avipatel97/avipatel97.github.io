@@ -3,6 +3,11 @@
 All notable changes to [avipatel97.github.io](https://avipatel97.github.io/) are recorded here.
 Entries are grouped by date, newest first, and categorized as **Added**, **Changed**, **Fixed**, or **Removed**.
 
+## 2026-11-16
+
+### Added
+- `hermes-agent-privacy.html`: minimal privacy policy page (required by Google for a personal-use app). Not linked from the homepage; marked `noindex`
+
 ## 2026-11-04
 
 ### Added
