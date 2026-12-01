@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tile icon and colour for Windows / old Edge pinned sites. Fetched by the browser from the site root. -->
 <browserconfig>
     <msapplication>
         <tile>

@@ -1,4 +1,18 @@
 <!DOCTYPE html>
+<!--
+  index.html: the whole personal site of Avi Patel. One static page, no build step.
+  Served by GitHub Pages at https://avipatel97.github.io/ from the master branch.
+
+  SECTION ORDER MATTERS. style/style.css styles sections by position with
+  section:nth-of-type(N): 1 = #home, 2 = #about, 3 = #stories, 4 = #thoughts, 5 = #contact.
+  Adding, removing or reordering a <section> breaks the styling of every section after it.
+
+  #stories and #thoughts are parked: hidden with display: none and filled with placeholder
+  text. Large commented-out blocks (hexagon bullets, skill bars, contact form) are also
+  parked features. Leave them unless Avi asks.
+
+  Read AGENTS.md before editing.
+-->
 <html lang="en">
 
 <head>
@@ -51,7 +65,7 @@
 
 <body>
 
-<!-- HOME -->
+<!-- MODAL: pop-up for the parked Stories gallery. Filled in by scripts/modal.js. Never visible today. -->
 <div class="modal-wrap flex">
     <div class="mask"></div>
     <div class="modal" id="modal">
@@ -75,7 +89,9 @@
     </div>
 </div>
 
+<!-- home -->
 <section class="flex height-fix" id="home">
+    <!-- scripts/canvas.js draws the animated background into this div. The id "pt" is required by pt.min.js. -->
     <div class="canvas" id="pt"></div>
     <div class="flex">
         <div class="text">avi <span class="highlight">patel</span>
@@ -170,8 +186,7 @@
 
         <div class="skills-wrapper flex row-gt-sm">
             <div class="flex flex-50-gt-sm waypoint" data-animation="slide-in-left">
-                <img alt="android chrome icon" class="me" src="android-chrome-512x512.png">
-                <!-- <div><img class="up-arrow" src="img/up-arrow.png"></div> -->
+                <img alt="avi patel" class="me" src="android-chrome-512x512.png">
                 <div class="label bold">hi. i'm avi <span class="labelred">patel</span></div>
                 <div>
 
@@ -182,7 +197,6 @@
                     avid hiker, space fanboy, film enthusiast, and traveler.
                     <br>
                     <span> <a class="highlight" href="mailto:asp018@ucsd.edu?Subject=Hello" target="_blank">Let's create something special.</a></span>
-                    <span class="page-link highlight" dest="contact"></span>
                 </div>
             </div>
 
@@ -216,7 +230,7 @@
                             🚁
                         </li>
                         <li>Resident Informaticist @ <a class="highlight"
-                                                        href="https://jacobscenter.ucsd.edu/"
+                                                        href="https://healthinnovation.ucsd.edu/"
                                                         target="_blank">Jacobs Center for Health Innovation</a> 💻🏥
                         </li>
                         <li>Clinical AI Domain Reviewer @ <a class="highlight" href="https://mercor.com/"
@@ -328,7 +342,7 @@
                         <li>GuessWho — an automated photo synchronization program that populates phone contact cards
                             with social media
                             profile photos <a class="highlight"
-                                              href="mailto:asp018@ucsd.edu?Subject=Request GuessWho Private Demo"
+                                              href="mailto:asp018@ucsd.edu?Subject=Request%20GuessWho%20Private%20Demo"
                                               target="_blank">[private - request demo]</a></li>
                         <li>EpiPing — a smart EpiPen <a class="highlight"
                                                         href="https://youtu.be/TIbu9irNeWE"
@@ -373,7 +387,7 @@
     </div>
 </section>
 
-<!-- stories -->
+<!-- stories: PARKED. Hidden with display: none. All content is placeholder. -->
 <section class="flex" id="stories" style="
     padding-bottom: 60px;
     padding-top: 60px;
@@ -468,7 +482,7 @@
     </div>
 </section>
 
-<!-- thoughts -->
+<!-- thoughts: PARKED. Hidden with display: none. All content is placeholder. -->
 <section id="thoughts" style="
     padding-bottom: 60px;
     padding-top: 60px;
@@ -540,7 +554,8 @@
     </div>
 </section>
 
-<!-- contact -->
+<!-- contact: intentionally almost empty. It is the scroll target for the "contact" nav link;
+     the real contact links are the icons in the footer just below. -->
 <section id="contact" style="
     padding-bottom: 10px;
     padding-top: 10px;
@@ -599,6 +614,7 @@
     </div>
 </footer>
 
+<!-- Hidden (display: none in style.css). Makes the browser fetch these images early. -->
 <div id="preload">
     <img alt="android chrome logo" src="android-chrome-512x512.png">
     <img alt="filler image" src="img/filler.jpg">
@@ -608,5 +624,6 @@
 
 </html>
 
-<!-- This script must be kept here. Otherwise, the homepage animation breaks.-->
+<!-- This script must be kept here. Otherwise, the homepage animation breaks.
+     canvas.js runs immediately and needs <div id="pt"> and jQuery to exist already. -->
 <script src="scripts/canvas.js"></script>

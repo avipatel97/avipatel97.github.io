@@ -3,6 +3,43 @@
 All notable changes to [avipatel97.github.io](https://avipatel97.github.io/) are recorded here.
 Entries are grouped by date, newest first, and categorized as **Added**, **Changed**, **Fixed**, or **Removed**.
 
+## 2026-11-30
+
+### Changed
+- Privacy policy page renamed from `hermes-agent-privacy.html` to `privacy.html` so it is app-agnostic. New URL: `https://avipatel97.github.io/privacy.html`. The old URL stops working once this is pushed
+
+## 2026-11-29
+
+Handoff pass: bug fixes, cleanup and documentation. No visible content changed.
+
+### Added
+- `AGENTS.md`: standalone technical handoff notes for the next agent or developer
+- `tools/check.py`: offline checker (tag balance, missing files, section order, shared names, bracket balance, unapproved email addresses; `--links` requests every external link)
+- `.claude/launch.json`: starts a local test server on port 8000
+- Header comment in every hand-written file; named constants in `index.js`, `modal.js` and `canvas.js`
+
+### Changed
+- README rewritten with view, edit and deploy steps
+- CodeQL workflow moved from retired `checkout@v2` / `codeql-action@v1` to `checkout@v4` / `codeql-action@v4` (not yet run on GitHub)
+- Alt text of the About photo changed from "android chrome icon" to "avi patel"
+
+### Fixed
+- Nav link highlighting never showed "home" or "about": the hidden Stories and Thoughts sections report a scroll offset of 0 and cleared the highlight on every scroll (`index.js`)
+- Clicking a nav link left the previous link highlighted too, because the handler cleared `nav span` and the links are `div`s (`index.js`)
+- "contact" highlight at the bottom of the page could miss on fractional scroll positions (`index.js`)
+- Sticky-nav trigger point was measured once at load and went stale after a window resize (`index.js`)
+- Each window resize left the old homepage animation loop running forever; the old canvas space is now stopped first (`canvas.js`)
+- Carousel slide width was measured from an element that is 10000px wide; restored a fixed 700px desktop width and 150px drag threshold (`modal.js`, parked feature)
+- `fillModal()` no longer throws for a gallery button with no matching text entry (`modal.js`)
+- `flipInX` keyframe had opposite signs in its prefixed and unprefixed transforms; `nav .link-wrap .visible` selector had a stray space (`style.css`)
+- Spaces in the GuessWho `mailto:` subject are now URL-encoded
+- Jacobs Center link pointed at a domain that does not exist (`jacobscenter.ucsd.edu`); now `https://healthinnovation.ucsd.edu/`
+
+### Removed
+- Dead contact-form submit handler that posted to a Formspree address that never existed, and its `#success` / `#close` styles
+- Unused CSS rules: `.resume`, `.overflow-wrap`, `.modal-wrap .carousel`, `.mdi-open-in-new`, `.mdi-codepen`, `.gradient`, `.up-arrow`, `section:nth-of-type(5) svg`
+- Empty `<span class="page-link">` after the bio and a commented-out image whose file does not exist
+
 ## 2026-11-16
 
 ### Added

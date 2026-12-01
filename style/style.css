@@ -1,3 +1,26 @@
+/*
+ * style.css: all styling for index.html. Loaded from <head>. Runs in the visitor's browser.
+ *
+ * READ THIS FIRST: sections are styled by position, not by id.
+ *   section:nth-of-type(1) = #home      (hero with animated canvas and nav)
+ *   section:nth-of-type(2) = #about     (bio, current/past, publications, projects, interests)
+ *   section:nth-of-type(3) = #stories   (PARKED, hidden in index.html)
+ *   section:nth-of-type(4) = #thoughts  (PARKED, hidden in index.html)
+ *   section:nth-of-type(5) = #contact   (nearly empty scroll target)
+ * Adding, removing or reordering a <section> in index.html shifts every rule after it.
+ *
+ * Layout is mobile first. Breakpoints: 600px (tablet), 960px (desktop, where scroll
+ * animations and the two-column About layout switch on), 1280px.
+ *
+ * Palette: #E31B6D pink (highlights), #04C2C9 teal (accents), #252934 / #1B242F dark
+ * backgrounds. section 2 overrides .highlight to #009ADA blue for links in the bio.
+ *
+ * Styles for the parked features (hexagons, skill bars, gallery, thoughts, contact form,
+ * modal) are kept on purpose so those features can be switched back on.
+ *
+ * scripts/prefixfree.min.js adds vendor prefixes at runtime, so new rules do not need them.
+ */
+
 @font-face {
     font-family: 'Raleway';
     src: url("../fonts/Raleway-Regular.ttf");
@@ -43,7 +66,7 @@
 
     80% {
         -webkit-transform: perspective(400px) rotateY(-5deg);
-        transform: perspective(400px) rotateY(5deg);
+        transform: perspective(400px) rotateY(-5deg);
     }
 
     to {
@@ -164,10 +187,6 @@ body {
     pointer-events: none;
 }
 
-.overflow-wrap {
-    overflow-x: hidden;
-}
-
 .canvas {
     position: absolute;
     top: 0;
@@ -223,6 +242,7 @@ body {
     height: 80px;
 }
 
+/* 0.57735 = tan(30deg): the width/height ratio that makes three rotated rectangles a regular hexagon. */
 .hexagon {
     background-color: #04C2C9;
     height: 100%;
@@ -281,11 +301,6 @@ body {
     color: #E31B6D;
 }
 
-.resume {
-    background: #455261;
-    height: 100px;
-}
-
 nav {
     bottom: 0;
     left: 0;
@@ -309,6 +324,7 @@ nav.fixed.desk {
     animation: popDown .5s;
 }
 
+/* 53px = nav height (50px) + its 3px bottom border. The same 53 appears in the #home height below. */
 nav .link-wrap {
     max-width: 1200px;
     width: 100%;
@@ -399,6 +415,7 @@ nav .active {
     right: 0;
 }
 
+/* Must match SLIDE_TRANSITION_MS (700) in scripts/modal.js. */
 .transition {
     transition: .7s;
 }
@@ -475,12 +492,6 @@ nav .active {
     margin-top: 13px;
 }
 
-.modal-wrap .mdi-open-in-new {
-    position: relative;
-    left: -10px;
-    font-size: 11pt;
-}
-
 .modal-wrap .button {
     padding: 11px 30px;
     font-size: 10pt;
@@ -505,10 +516,6 @@ nav .active {
 .modal-wrap .button:hover {
     color: #E31B6D;
     background: #fff;
-}
-
-.modal-wrap .carousel {
-    box-shadow: 10px 10px 5px 0 rgba(0, 0, 0, 0.25);
 }
 
 .modal-wrap.visible {
@@ -538,6 +545,7 @@ section .container {
     box-sizing: border-box;
 }
 
+/* #home is one viewport tall plus the nav bar (53px), so the nav sits just below the fold line. */
 section:nth-of-type(1) {
     padding: 0 10px;
     color: #fff;
@@ -601,11 +609,6 @@ section:nth-of-type(2) .bullet-wrap {
 
 section:nth-of-type(2) .highlight {
     color: #009ADA;
-}
-
-section:nth-of-type(2) .up-arrow {
-    margin: 15px 0;
-    height: 30px;
 }
 
 section:nth-of-type(2) .skills-wrapper {
@@ -857,14 +860,6 @@ section:nth-of-type(4) .flex.row-gt-sm, section:nth-of-type(4) .flex.wrap {
     align-items: flex-start;
 }
 
-section:nth-of-type(4) .gradient {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-}
-
 section:nth-of-type(4) .thoughts-wrap {
     margin: 0 0 50px 0;
     padding: 0 2px;
@@ -935,12 +930,6 @@ section:nth-of-type(5) .highlight {
     color: #04C2C9;
 }
 
-section:nth-of-type(5) svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
 section:nth-of-type(5) form {
     margin: 40px auto 0 auto;
     min-width: 95%;
@@ -976,36 +965,6 @@ section:nth-of-type(5) .button {
 
 section:nth-of-type(5) .button:hover {
     background: #04C2C9;
-}
-
-section:nth-of-type(5) #success {
-    height: 0;
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    transition: height .25s;
-}
-
-section:nth-of-type(5) #success.expand {
-    height: 36px;
-}
-
-section:nth-of-type(5) #success div {
-    background: #04c986;
-    color: #157051;
-    font-size: 10pt;
-    font-weight: 600;
-    padding: 5px 0;
-    border: 1px solid #157c59;
-}
-
-section:nth-of-type(5) #close {
-    position: absolute;
-    padding: 5px 15px;
-    font-size: 12pt;
-    font-weight: 600;
-    right: 0;
-    cursor: pointer;
 }
 
 footer {
@@ -1051,10 +1010,6 @@ footer .icon-wrap .mdi {
     color: #fff;
 }
 
-footer .icon-wrap .mdi.mdi-codepen {
-    font-size: 20pt;
-}
-
 footer .icon-wrap .icon:hover {
     background: #04C2C9;
     box-shadow: 0 0 0 3px rgba(4, 94, 201, 0.1);
@@ -1063,9 +1018,6 @@ footer .icon-wrap .icon:hover {
 
 footer .icon-wrap .icon:hover .mdi {
     color: #fff;
-}
-
-footer .icon-wrap .icon:hover .mdi {
     -webkit-animation: toBottomFromTop 0.3s forwards;
     -moz-animation: toBottomFromTop 0.3s forwards;
     animation: toBottomFromTop 0.3s forwards;
@@ -1163,7 +1115,7 @@ footer .footnote .highlight {
         text-align: left;
     }
 
-    nav .link-wrap .visible {
+    nav .link-wrap.visible {
         height: initial;
     }
 
@@ -1297,6 +1249,10 @@ footer .footnote .highlight {
 }
 
 @media screen and (min-width: 960px) {
+    /* Scroll-in animations exist only at this width and up. Every .waypoint starts
+       invisible and scripts/index.js adds "animated" plus the class named in its
+       data-animation attribute. If index.js fails to run, .waypoint content stays
+       invisible on desktop. */
     .waypoint {
         opacity: 0;
     }
@@ -1382,6 +1338,7 @@ footer .footnote .highlight {
         max-width: 50%;
         max-height: 100%;
         box-sizing: border-box;
+        /* Keeps the photo and bio in view while the long right-hand column scrolls. */
         position: sticky;
         top: 20%;
     }
